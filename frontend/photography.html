@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>azurasGhost</title>
+</head>
+<body>
+    <!-- Houses the left side, or the main part of the screen -->
+    <div id="mainPane">
+        <h1 id="siteTitle">azurasGhost</h1>
+    
+        </p>
+    </div>
+    <!-- Houses the right side, or the menu, of the screen -->
+    <div id="sidePane"> 
+        <div id="sidePaneMenu">
+            <!-- The navigation Menu -->
+            <div class="sidePaneMenuChunk">
+                <h3 class="sidePaneTitle">PAGES</h3>
+                <div class="menuDivider"></div>
+                <ul class="linkList" >
+                    <li ><a class="active" href="index.html">About Me</a></li>
+                    <li><a href="photography.html">Photography</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="music.html">Music</a></li>
+                    <li><a href="art.html">Art</a></li>
+                </ul>
+            </div>
+            <!-- The links to different social sites -->
+            <div class="sidePaneMenuChunk">
+                <h3 class="sidePaneTitle">LINKS</h3>
+                <div class="menuDivider"></div>
+                <ul class="linkList">
+                    <li><a href="">GitHub</a></li>
+                    <li><a href="">Email</a></li>
+                    <li><a href="">LinkedIn</a></li>
+                    <li><a href="https://www.twitch.tv/azurasghost">Twitch</a></li>
+
+                </ul>
+            </div>
+            <!-- The song "player" -->
+            <div id="song">
+                <h3 class="sidePaneTitle">LISTENING TO</h3>
+                <div class="menuDivider"></div>
+                <div id="songEntry"></div>
+            </div>
+        </div>
+        
+        <!-- A scrollable little area that i can update with a date and text entry. A journal syste -->
+        <h3 class="sidePaneTitle">THOUGHTS</h3>
+                <div class="menuDivider"></div>
+        <div id="thoughtEntries"></div>
+    </div>
+    <script>
+        const projectId = 'w062wtxv';
+        const dataset = 'production';
+        const query = encodeURIComponent('*[_type == "thoughts"] | order(date desc)');
+        const url = `https://${projectId}.api.sanity.io/v2021-10-21/data/query/${dataset}?query=${query}`;
+        fetch(url)
+        .then(res => res.json())
+        .then(data => {
+            const entries = data.result;
+            const container = document.getElementById('thoughtEntries');
+
+            entries.forEach(entry => {
+            const div = document.createElement('div');
+            div.classList.add('entry');
+            div.innerHTML = `
+                <h4>${entry.date}</h4>
+                <p>${entry.entry}</p>
+                <div class="entryDivider"></div>
+            `;
+            container.appendChild(div);
+            });
+        })
+        const songQuery = encodeURIComponent('*[_type == "song"][0]');
+        const songUrl = `https://${projectId}.api.sanity.io/v2021-10-21/data/query/${dataset}?query=${songQuery}`;
+
+        fetch(songUrl)
+        .then(res => res.json())
+        .then(data => {
+            const song = data.result;
+            const container = document.getElementById('songEntry');
+            const imageUrl = `https://cdn.sanity.io/images/${projectId}/${dataset}/${song.cover.asset._ref.replace('image-', '').replace('-jpg', '.jpg').replace('-png', '.png').replace('-webp', '.webp')}`;
+            container.innerHTML = `
+
+            <img src="${imageUrl}" alt="${song.artist}" id="albumCover">
+            <div id="songEntryText">
+                <p id="songArtist">${song.artist}</p>
+                <p id="songName">${song.song}</p>
+            <div/>
+            `;
+        })
+        .catch(err => console.error('Error fetching song:', err));
+    </script>
+</body>
+</html>

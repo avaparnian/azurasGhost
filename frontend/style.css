@@ -1,0 +1,325 @@
+:root {
+    --mainColour: rgb(70,1,1);
+    --vibrantColour: rgb(100,1,1);
+/* 
+    --mainColour: rgb(18,50,30);
+    --vibrantColour: rgb(18,50,30); */
+}
+
+@font-face {
+    font-family: 'EBGaramond';
+    src: url('assets/fonts/EBGaramond.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'AngelWish';
+    src: url('/assets/fonts/AngelWish.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'InriaSerif';
+  src: url('/assets/fonts/InriaSerif-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Blackletter';
+    src: url('assets/fonts/Blackletter.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Playfair';
+    src: url('assets/fonts/Playfair.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'UncialAntiqua';
+    src: url('assets/fonts/UncialAntiqua.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Trajanus';
+    src: url('assets/fonts/TrajanusRoman.ttf') format('truetype');
+}
+
+
+
+
+body {
+    display: flex;
+    flex-direction: row;
+    background-color: rgb(30, 30, 30);
+    color: white;
+    font-family: "Playfair";
+    font-weight: 300;
+    padding-bottom: 2em;
+    letter-spacing: 0.02em;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("assets/images/ringedCity.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: 
+    grayscale(70%)
+    brightness(50%);
+    z-index: -1;
+    transform: scaleX(-1);
+}
+
+
+/* MAIN PANE */
+
+#mainPane {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#siteTitle {
+    margin-top: 0.3em;
+    margin-bottom: 0;
+
+    font-family: AngelWish;
+    font-size: 7em;
+    color: var(--vibrantColour);
+}
+
+#quote {
+    margin: 0;
+    width: 80%;
+    padding-top: 3em;
+    padding-bottom: 3em;
+
+    font-size: 1.2em;
+}
+
+.imageFrame {
+    width: 85%;
+    height: 23em;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: 50% 20%;
+    padding: 0.3em;
+    border: solid 0.2em var(--mainColour);
+    }
+
+#grid {
+  padding-top: 4em;
+  width: 90%;
+  columns: 2;
+  column-gap: 0;
+}
+
+.gridBox {
+  break-inside: avoid-column;
+  padding: 1em;
+  border: 0.2em solid var(--mainColour);
+  margin: 0 calc(-0.2em) calc(-0.2em) 0;
+}
+
+
+.gridTitle {
+    text-align: center;
+    margin-bottom: 0em;
+
+    font-family: Trajanus;
+}
+
+.gridP {
+    padding: 1em 1em 0em 1em;
+    text-align: center;
+}
+
+.gridUl {
+    padding-top: 1em;
+    display: grid;
+
+}
+
+.gridLi {
+    list-style-type: circle;
+    list-style-type: none;
+}
+
+.gridLi::before {
+    content: "✦";
+    color: var(--mainColour);
+    font-size: 1em;
+    padding-right: 0.5em;
+}
+
+
+
+
+#footer {
+    text-align: center;
+    width: 35%;
+    padding-top: 10em;
+    color: rgba(255, 255, 255, 0.186);
+}
+
+#footer a {
+    color: rgba(255, 255, 255, 0.297);
+}
+
+
+
+
+
+
+
+
+
+/* SIDE PANE */
+
+#sidePane {
+    background-color: rgba(0, 0, 0, 0.345);
+    position: fixed;
+    top: 0em;
+    right: 0em;
+    width: 25%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+
+    border-left: 0.2em solid var(--mainColour);
+}
+
+#sidePaneMenu {
+    top: 0em;
+    height: 60%;
+    display: flex;
+    padding-bottom: 3em;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidePaneMenuChunk {
+    width: 100%;
+}
+
+.sidePaneTitle {
+    padding-left: 1.7em;
+    margin-top: 0.5em;
+    margin-bottom: 0em;
+    width: 100%;
+
+    font-family: Trajanus;
+    font-size: 2em;
+}
+
+.menuDivider {
+    margin: 0 auto;
+    width: 80%;
+    border: none;
+    border-bottom: 0.1em solid var(--mainColour);
+}
+
+.linkList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.linkList li {
+    list-style: none;
+    padding: 0.2em;
+
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.linkList li a {
+    text-decoration: none;
+    color: white;
+} 
+.linkList li a:hover {
+    color: rgb(200, 200, 200) !important;
+    text-decoration: underline;
+}
+
+a.active {
+    color: var(--vibrantColour) !important;
+}
+a.active::after {
+    content: "::";
+}
+
+#songEntry {
+    display: flex;
+    flex-direction: row;
+    padding-top: 1em;
+    padding-left: 3em;
+    align-items: center;
+    margin-bottom: -2em;
+}
+
+#songEntryText {
+    display: flex;
+    flex-direction: column;
+    padding-left: 2em;
+}
+#songArtist {
+    margin-bottom: 0.2em;
+}
+#songName {
+    margin-top: 0.2em;
+}
+
+#albumCover {
+    width: 4em;
+    height: 4em;
+    border-radius: 50%;
+    filter: grayscale(70%);
+    animation: spin 45s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+#thoughtEntries {
+    display: flex;
+    flex-direction: column;
+    padding: 2em;
+    height: 30%;
+    bottom: 0em;
+    overflow-y: auto;    
+
+    -webkit-mask-image: linear-gradient(to top, black 70%, transparent 100%);
+    mask-image: linear-gradient(to top, black 70%, transparent 100%);
+}
+
+.entry {
+    width: 100%;
+}
+
+.entry h4 {
+    font-weight: 500;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    padding-top: 1em;
+    color: var(--vibrantColour);
+}
+
+.entry p {
+    margin-top: 0em;
+    font-size: 1em;
+}
+
+.entryDivider {
+    margin: 0 auto;
+    width: 80%;
+    border: none;
+    border-bottom: 0.1em solid var(--mainColour);
+
+}
+
+
+
